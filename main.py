@@ -1,3 +1,5 @@
+import sys
+
 from lexer import Lexer
 from parser import Parser
 from semantic_checker import SemanticChecker
@@ -23,12 +25,27 @@ def run(code):
         print(error)
 
 
+def main():
+
+    if len(sys.argv) > 1:
+        file_path = sys.argv[1]
+
+        try:
+            with open(file_path, "r", encoding="utf-8") as file:
+                code = file.read()
+
+            run(code)
+
+        except FileNotFoundError:
+            print(f"Error: File '{file_path}' not found.")
+
+        except OSError as error:
+            print(f"Error reading file: {error}")
+
+    else:
+        print("EduLang - Simple Programming Language")
+        print("Usage: python main.py <file.edu>")
+
+
 if __name__ == "__main__":
-
- code = """
-while (1 < 2) {
-    print(1);
-}
-"""
-
-run(code)
+    main()

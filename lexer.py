@@ -57,8 +57,12 @@ class Lexer:
         elif char == '"':
             self.read_string()
 
-        elif char in self.TWO_CHAR_OPERATORS or char in self.ONE_CHAR_TOKENS:
-            self.read_operator()
+        elif (
+             self.source_code[self.position:self.position + 2]
+             in self.TWO_CHAR_OPERATORS
+             or char in self.ONE_CHAR_TOKENS
+      ):
+             self.read_operator()
 
         else:
             raise EduLangError(
