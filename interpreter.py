@@ -25,6 +25,13 @@ class Interpreter:
 
         return str(value)
 
+    # Stop numbers that are too large to work with
+    def check_size(self, value, line):
+        if isinstance(value, (int, float)) and abs(value) > 1e100:
+            raise EduLangError("Runtime", line, "number is too large.")
+
+        return value
+
     # Find variable
     def lookup(self, name, line):
         for scope in reversed(self.scopes):
@@ -154,13 +161,13 @@ class Interpreter:
 
             try:
                 if operator == "+":
-                    return left + right
+                    return self.check_size(left + right, expression["line"])
 
                 elif operator == "-":
-                    return left - right
+                    return self.check_size(left - right, expression["line"])
 
                 elif operator == "*":
-                    return left * right
+                    return self.check_size(left * right, expression["line"])
 
                 elif operator == "/":
                     if right == 0:
@@ -170,7 +177,7 @@ class Interpreter:
                             "division by zero."
                         )
 
-                    return left / right
+                    return self.check_size(left / right, expression["line"])
 
                 elif operator == ">":
                     return left > right

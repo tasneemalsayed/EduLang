@@ -3,6 +3,8 @@ from errors import EduLangError
 
 class Lexer:
 
+    DIGITS = "0123456789"
+
     KEYWORDS = {
         "let": "LET",
         "if": "IF",
@@ -48,7 +50,7 @@ class Lexer:
                 self.line += 1
             self.position += 1
 
-        elif char.isdigit():
+        elif char in self.DIGITS:
             self.read_number()
 
         elif char.isalpha() or char == "_":
@@ -80,7 +82,7 @@ class Lexer:
 
         while (
             self.position < len(self.source_code)
-            and self.source_code[self.position].isdigit()
+            and self.source_code[self.position] in self.DIGITS
         ):
             self.position += 1
 
@@ -92,7 +94,7 @@ class Lexer:
 
             if (
                 self.position >= len(self.source_code)
-                or not self.source_code[self.position].isdigit()
+                or not self.source_code[self.position] in self.DIGITS
             ):
               raise EduLangError(
                   "Lexical",
@@ -102,11 +104,14 @@ class Lexer:
 
             while (
                 self.position < len(self.source_code)
-                and self.source_code[self.position].isdigit()
+                and self.source_code[self.position] in self.DIGITS
             ):
                 self.position += 1
 
         value = self.source_code[start:self.position]
+
+        if len(value) > 100:
+            raise EduLangError("Lexical", self.line, "number is too long.")
 
         self.tokens.append(("NUMBER", value, self.line))
 
@@ -131,6 +136,7 @@ class Lexer:
 
     def read_string(self):
 
+        start_line = self.line
         self.position += 1
         start = self.position
 
@@ -146,7 +152,7 @@ class Lexer:
         if self.position >= len(self.source_code):
            raise EduLangError(
                "Lexical",
-              self.line,
+              start_line,
              "unterminated string."
             )
 

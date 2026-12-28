@@ -24,6 +24,9 @@ def run(code):
     except EduLangError as error:
         print(error)
 
+    except RecursionError:
+        print("Syntax error: the program is nested too deeply.")
+
 
 def main():
 
@@ -31,13 +34,16 @@ def main():
         file_path = sys.argv[1]
 
         try:
-            with open(file_path, "r", encoding="utf-8") as file:
+            with open(file_path, "r", encoding="utf-8-sig") as file:
                 code = file.read()
 
             run(code)
 
         except FileNotFoundError:
             print(f"Error: File '{file_path}' not found.")
+
+        except UnicodeDecodeError:
+            print(f"Error: File '{file_path}' is not UTF-8 text.")
 
         except OSError as error:
             print(f"Error reading file: {error}")

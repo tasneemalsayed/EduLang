@@ -1,6 +1,5 @@
 from errors import EduLangError
 
-
 class SymbolTable:
 
     def __init__(self):
